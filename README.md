@@ -22,8 +22,6 @@ Aplikasi nota service laptop & handphone buatan [damartek.com](https://damartek.
 | **Pengguna** | **Nota 80 mm** |
 | ![Pengguna](docs/pengguna.png) | ![Nota](docs/nota-service.png) |
 
-| **Pop up & cap "Buatan damartek.com"** | |
-| ![Pop up](docs/popup.png) | |
 
 ## Hak akses
 
