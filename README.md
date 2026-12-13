@@ -38,10 +38,12 @@ Aplikasi nota service laptop & handphone buatan [damartek.com](https://damartek.
 
 ## Cara menjalankan
 
+**Install offline di Windows dengan XAMPP:** ikuti panduan lengkap di [INSTALL-XAMPP.md](INSTALL-XAMPP.md). Database sudah tersedia di `database.sql`.
+
 Butuh PHP 8.1+ (ekstensi `pdo_mysql`) dan MySQL / MariaDB.
 
-1. Buat database, misalnya `nota_damartek`, lalu impor `database.sql` (phpMyAdmin atau `mysql -u root nota_damartek < database.sql`).
-2. Salin `config.example.php` menjadi `config.php`, isi user dan password database.
+1. Impor `database.sql` lewat phpMyAdmin atau `mysql -u root < database.sql`. Database `nota_damartek` dibuat otomatis.
+2. Jika user/password MySQL bukan `root` tanpa password, salin `config.example.php` menjadi `config.php` lalu isi sesuai MySQL Anda.
 3. Jalankan, misalnya `php -S localhost:8000`, lalu buka http://localhost:8000.
 
 Akun demo (password semua **demo123**): `superadmin`, `admin`, `kasir`, `teknisi`, `kasir2` (cabang kedua).

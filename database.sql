@@ -1,8 +1,13 @@
 -- Nota Service Damartek Live: struktur database + data contoh
--- Impor lewat phpMyAdmin atau: mysql -u root nota_damartek < database.sql
+-- Impor lewat phpMyAdmin (menu Import) atau: mysql -u root < database.sql
 SET NAMES utf8mb4;
+SET time_zone = '+07:00';
 
-CREATE TABLE branches (
+-- Database dibuat otomatis, jadi bisa langsung di-Import tanpa membuat database dulu.
+CREATE DATABASE IF NOT EXISTS nota_damartek CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE nota_damartek;
+
+CREATE TABLE IF NOT EXISTS branches (
   id INT AUTO_INCREMENT PRIMARY KEY,
   kode VARCHAR(10) NOT NULL UNIQUE,
   nama VARCHAR(80) NOT NULL,
@@ -11,7 +16,7 @@ CREATE TABLE branches (
   is_pusat TINYINT NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE users (
+CREATE TABLE IF NOT EXISTS users (
   id INT AUTO_INCREMENT PRIMARY KEY,
   username VARCHAR(40) NOT NULL UNIQUE,
   nama VARCHAR(80) DEFAULT NULL,
@@ -23,12 +28,12 @@ CREATE TABLE users (
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE settings (
+CREATE TABLE IF NOT EXISTS settings (
   k VARCHAR(50) PRIMARY KEY,
   v TEXT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE products (
+CREATE TABLE IF NOT EXISTS products (
   id INT AUTO_INCREMENT PRIMARY KEY,
   barcode VARCHAR(50) DEFAULT NULL UNIQUE,
   nama VARCHAR(120) NOT NULL,
@@ -37,14 +42,14 @@ CREATE TABLE products (
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE stocks (
+CREATE TABLE IF NOT EXISTS stocks (
   product_id INT NOT NULL,
   branch_id INT NOT NULL,
   qty INT NOT NULL DEFAULT 0,
   PRIMARY KEY (product_id, branch_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE stock_transfers (
+CREATE TABLE IF NOT EXISTS stock_transfers (
   id INT AUTO_INCREMENT PRIMARY KEY,
   product_id INT NOT NULL,
   from_branch INT NOT NULL,
@@ -55,7 +60,7 @@ CREATE TABLE stock_transfers (
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE sales (
+CREATE TABLE IF NOT EXISTS sales (
   id INT AUTO_INCREMENT PRIMARY KEY,
   no_nota VARCHAR(30) NOT NULL UNIQUE,
   branch_id INT NOT NULL,
@@ -69,7 +74,7 @@ CREATE TABLE sales (
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE sale_items (
+CREATE TABLE IF NOT EXISTS sale_items (
   id INT AUTO_INCREMENT PRIMARY KEY,
   sale_id INT NOT NULL,
   product_id INT NOT NULL,
@@ -80,7 +85,7 @@ CREATE TABLE sale_items (
   KEY sale_id (sale_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE service_orders (
+CREATE TABLE IF NOT EXISTS service_orders (
   id INT AUTO_INCREMENT PRIMARY KEY,
   no_nota VARCHAR(30) NOT NULL UNIQUE,
   branch_id INT NOT NULL,
@@ -103,7 +108,7 @@ CREATE TABLE service_orders (
   KEY branch_status (branch_id, status)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE service_items (
+CREATE TABLE IF NOT EXISTS service_items (
   id INT AUTO_INCREMENT PRIMARY KEY,
   service_id INT NOT NULL,
   tipe VARCHAR(10) NOT NULL DEFAULT 'jasa',
@@ -114,7 +119,7 @@ CREATE TABLE service_items (
   KEY service_id (service_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE service_logs (
+CREATE TABLE IF NOT EXISTS service_logs (
   id INT AUTO_INCREMENT PRIMARY KEY,
   service_id INT NOT NULL,
   status VARCHAR(20) NOT NULL,
@@ -153,3 +158,29 @@ INSERT INTO products (id,barcode,nama,harga_beli,harga_jual) VALUES
 INSERT INTO stocks (product_id,branch_id,qty) VALUES
  (1,1,10),(2,1,25),(3,1,40),(4,1,12),(5,1,5),
  (1,2,4),(2,2,10),(3,2,15);
+
+-- Contoh service, penjualan, dan transfer stok supaya tampilan demo langsung terisi.
+INSERT INTO service_orders (id,no_nota,branch_id,customer,phone,merek,model,imei,kelengkapan,keluhan,estimasi,dp,teknisi_id,status,user_id,created_at) VALUES
+ (1,'SRV-DEMO-001',1,'Budi Santoso','0812-1111-2222','Samsung','Galaxy A15','35xxxxxxxx','Unit, charger','LCD pecah, touchscreen tidak respon',350000,100000,4,'dikerjakan',2,NOW()-INTERVAL 5 HOUR),
+ (2,'SRV-DEMO-002',1,'Siti Aminah','0813-3333-4444','Oppo','A57','','Unit','Tidak bisa dicas',150000,0,4,'menunggu',2,NOW()-INTERVAL 4 HOUR),
+ (3,'SRV-DEMO-003',1,'Andi Wijaya','0857-5555-6666','Asus','VivoBook 14','','Unit, charger, tas','Laptop mati total setelah kena air',600000,200000,4,'diterima',3,NOW()-INTERVAL 2 HOUR),
+ (4,'SRV-DEMO-004',1,'Dewi Lestari','0878-7777-8888','iPhone','11','','Unit','Baterai cepat habis',450000,0,4,'selesai',3,NOW()-INTERVAL 1 HOUR),
+ (5,'SRV-DEMO-005',1,'Rudi Hartono','0819-9999-0000','Lenovo','IdeaPad 3','','Unit','Keyboard beberapa tombol tidak berfungsi',250000,50000,NULL,'diterima',3,NOW()-INTERVAL 30 MINUTE);
+INSERT INTO service_items (service_id,tipe,product_id,nama,qty,harga) VALUES
+ (1,'jasa',NULL,'Ganti LCD + Touchscreen',1,300000),(1,'part',3,'Tempered Glass 6.5"',1,20000);
+INSERT INTO service_logs (service_id,status,catatan,user_id,created_at) VALUES
+ (1,'diterima','Unit diterima',2,NOW()-INTERVAL 5 HOUR),(1,'dikerjakan','LCD sudah dipesan dan datang',4,NOW()-INTERVAL 3 HOUR),
+ (2,'diterima','Unit diterima',2,NOW()-INTERVAL 4 HOUR),(2,'menunggu','Menunggu konektor cas',4,NOW()-INTERVAL 3 HOUR),
+ (3,'diterima','Unit diterima',3,NOW()-INTERVAL 2 HOUR),
+ (4,'diterima','Unit diterima',3,NOW()-INTERVAL 1 HOUR),(4,'selesai','Baterai diganti',4,NOW()-INTERVAL 20 MINUTE),
+ (5,'diterima','Unit diterima',3,NOW()-INTERVAL 30 MINUTE);
+INSERT INTO sales (id,no_nota,branch_id,user_id,customer,total,diskon,bayar,kembali,metode,created_at) VALUES
+ (1,'PJ-DEMO-001',1,3,'Umum',100000,0,100000,0,'tunai',NOW()-INTERVAL 3 HOUR),
+ (2,'PJ-DEMO-002',1,3,'Rina',150000,10000,150000,10000,'tunai',NOW()-INTERVAL 1 HOUR),
+ (3,'PJ-DEMO-003',1,3,'Umum',45000,0,45000,0,'qris',NOW()-INTERVAL 20 MINUTE);
+INSERT INTO sale_items (sale_id,product_id,nama,qty,harga,modal) VALUES
+ (1,1,'Charger 20W Type-C',1,75000,45000),(1,2,'Kabel Data Type-C 1m',1,25000,12000),
+ (2,5,'Baterai Universal 4000mAh',1,150000,90000),
+ (3,3,'Tempered Glass 6.5"',1,20000,5000),(3,2,'Kabel Data Type-C 1m',1,25000,12000);
+INSERT INTO stock_transfers (product_id,from_branch,to_branch,qty,catatan,user_id,created_at) VALUES
+ (2,1,2,5,'Stok cabang habis',1,NOW()-INTERVAL 1 DAY),(3,1,2,10,'',1,NOW()-INTERVAL 2 HOUR);

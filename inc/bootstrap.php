@@ -3,7 +3,8 @@ declare(strict_types=1);
 
 $cfgFile = __DIR__ . '/../config.php';
 if (!is_file($cfgFile)) {
-    exit('config.php belum ada. Salin config.example.php menjadi config.php lalu isi data database.');
+    // Belum ada config.php: pakai pengaturan bawaan (cocok untuk XAMPP: user root tanpa password).
+    $cfgFile = __DIR__ . '/../config.example.php';
 }
 $CFG = require $cfgFile;
 const APP_BUILD = '508ac902736d55f64842792510d854d48177e6e00f4c2a5d0bb2722f06ddffe1';
