@@ -27,7 +27,7 @@ function head(string $title): void
         . '<ul class="navbar-nav ml-auto"><li class="nav-item"><span class="nav-link"><i class="fas fa-store"></i> ' . e(branch_name((int)$u['branch_id'])) . '</span></li>'
         . '<li class="nav-item"><a class="nav-link" href="profile.php"><i class="fas fa-user-circle"></i> <span class="d-none d-md-inline">' . e($u['username']) . '</span></a></li>'
         . '<li class="nav-item"><a class="nav-link" href="logout.php" title="Keluar"><i class="fas fa-right-from-bracket"></i></a></li></ul></nav>'
-        . '<aside class="main-sidebar sidebar-dark-primary elevation-4"><a href="index.php" class="brand-link"><i class="fas fa-file-invoice ml-3 mr-2"></i><span class="brand-text">Cek Nota</span></a>'
+        . '<aside class="main-sidebar sidebar-dark-primary elevation-4"><a href="index.php" class="brand-link"><i class="fas fa-file-invoice ml-3 mr-2"></i><span class="brand-text">Damartek Live</span></a>'
         . '<div class="sidebar"><div class="user-panel mt-3 pb-3 mb-3 d-flex"><div class="info"><a href="profile.php" class="d-block">' . e($u['nama'] ?: $u['username']) . '</a><small class="text-muted">' . e(ROLES[$u['role']] ?? $u['role']) . '</small></div></div>'
         . '<nav class="mt-2"><ul class="nav nav-pills nav-sidebar flex-column">';
     foreach (MENU as [$href, $label, $icon, $key]) {
@@ -44,7 +44,7 @@ function head(string $title): void
 function foot(string $extra = ''): void
 {
     $cdn = 'https://cdnjs.cloudflare.com/ajax/libs/';
-    echo '</div></section></div><footer class="main-footer small text-muted">' . e(app_name()) . ' &middot; versi demo</footer></div>'
+    echo '</div></section></div><footer class="main-footer small text-muted">' . e(app_name()) . ' &middot; damartek.com</footer></div>'
         . '<script src="' . $cdn . 'jquery/3.6.0/jquery.min.js"></script>'
         . '<script src="' . $cdn . 'twitter-bootstrap/4.6.2/js/bootstrap.bundle.min.js"></script>'
         . '<script src="' . $cdn . 'admin-lte/3.2.0/js/adminlte.min.js"></script>'

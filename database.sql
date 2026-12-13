@@ -1,5 +1,5 @@
--- Cek Nota Demo: struktur database + data contoh
--- Impor lewat phpMyAdmin atau: mysql -u root ceknota_demo < database.sql
+-- Nota Service Damartek Live: struktur database + data contoh
+-- Impor lewat phpMyAdmin atau: mysql -u root nota_damartek < database.sql
 SET NAMES utf8mb4;
 
 CREATE TABLE branches (
@@ -138,7 +138,7 @@ INSERT INTO users (username,nama,password_hash,role,branch_id) VALUES
  ('kasir2','Kasir Cabang','$2y$10$qgCWRtaBgurYHDcYZgEa5uiSXoDLydEPMRLFQm72apz/wOpUJeDxe','kasir',2);
 
 INSERT INTO settings (k,v) VALUES
- ('nama_toko','Cek Nota Demo'),
+ ('nama_toko','Nota Service Damartek Live'),
  ('alamat_toko','Jl. Contoh No. 1, Kota Demo'),
  ('telp_toko','0800-0000-0001'),
  ('catatan_nota','Barang service yang tidak diambil lebih dari 30 hari\nbukan tanggung jawab toko. Terima kasih.');

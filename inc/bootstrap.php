@@ -46,7 +46,7 @@ function q(string $sql, array $args = []): PDOStatement
 function e($s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 function rp($n): string { return 'Rp ' . number_format((float)$n, 0, ',', '.'); }
 function num($s): int { return (int)preg_replace('/[^0-9]/', '', (string)$s); }
-function app_name(): string { global $CFG; return $CFG['app_name'] ?? 'Cek Nota Demo'; }
+function app_name(): string { global $CFG; return $CFG['app_name'] ?? 'Nota Service Damartek Live'; }
 function go(string $url): never { header('Location: ' . $url); exit; }
 
 function flash(?string $msg = null, string $type = 'success'): ?array

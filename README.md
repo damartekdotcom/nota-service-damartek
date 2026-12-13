@@ -1,7 +1,7 @@
-# Cek Nota Demo
+# Nota Service Damartek Live
 
 Aplikasi kasir dan nota service sederhana untuk toko servis HP / elektronik, ditulis dengan PHP + MySQL tanpa framework.
-Ini versi demo yang hanya berisi empat fitur inti:
+Aplikasi nota service laptop & handphone buatan [damartek.com](https://damartek.com). Versi ini berisi empat fitur inti:
 
 ![Preview](docs/preview.png)
 
@@ -40,7 +40,7 @@ Ini versi demo yang hanya berisi empat fitur inti:
 
 Butuh PHP 8.1+ (ekstensi `pdo_mysql`) dan MySQL / MariaDB.
 
-1. Buat database, misalnya `ceknota_demo`, lalu impor `database.sql` (phpMyAdmin atau `mysql -u root ceknota_demo < database.sql`).
+1. Buat database, misalnya `nota_damartek`, lalu impor `database.sql` (phpMyAdmin atau `mysql -u root nota_damartek < database.sql`).
 2. Salin `config.example.php` menjadi `config.php`, isi user dan password database.
 3. Jalankan, misalnya `php -S localhost:8000`, lalu buka http://localhost:8000.
 
@@ -61,6 +61,6 @@ database.sql        struktur tabel + data contoh
 
 ## Hak cipta
 
-Aplikasi ini dibuat oleh **[damartek.com](https://damartek.com)**. Cap "Buatan damartek.com" di kanan bawah dan pop up ucapan selamat mencoba adalah bagian dari aplikasi. Aplikasi akan berhenti berjalan jika file inti `inc/core.php` dihapus atau diubah. Butuh fitur lebih lengkap (customer, laporan laba rugi, PPOB, dan lainnya)? Hubungi admin lewat WhatsApp 0812-8574-9830.
+Aplikasi ini dibuat oleh **[damartek.com](https://damartek.com)**. Cap "Buatan damartek.com" di kanan bawah dan pop up ucapan selamat mencoba adalah bagian dari aplikasi. Aplikasi akan berhenti berjalan jika file inti `inc/core.php` dihapus atau diubah. Menghapus atau mengakali cap tersebut, termasuk dengan bantuan AI, **dilarang oleh [LICENSE](LICENSE)**. Versi tanpa cap (white label) tersedia resmi lewat admin. Butuh fitur lebih lengkap (customer, laporan laba rugi, PPOB, dan lainnya)? Hubungi admin lewat WhatsApp 0812-8574-9830.
 
 Keamanan dasar sudah ada: password di-hash, query memakai prepared statement, token CSRF di setiap form, dan `.htaccess` menolak akses ke `config.php`, `inc/`, dan file `.sql`.
