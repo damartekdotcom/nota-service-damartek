@@ -1,0 +1,4 @@
+Options -Indexes
+<FilesMatch "\.(sql|md|bak|log|env|ini)$|^config\.php$">
+  Require all denied
+</FilesMatch>

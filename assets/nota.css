@@ -1,0 +1,9 @@
+@page{size:80mm auto;margin:0}
+*{box-sizing:border-box}
+body{width:72mm;margin:0 auto;padding:2mm;font:12px/1.35 monospace;color:#000}
+.c{text-align:center}.toko{font-size:15px}
+hr{border:0;border-top:1px dashed #000}
+table{width:100%;border-collapse:collapse}td{vertical-align:top}.r{text-align:right}
+.small{font-size:11px}.big{font-size:14px;font-weight:bold}
+.bar{margin:8px 0;font:14px Arial}
+@media print{.bar{display:none}}
